@@ -1,4 +1,4 @@
-# DevWorkLauncher
+# Deskset
 
 An AppleScript that sets up a work session on macOS: it opens each work app in its own full-screen Space, in a fixed order, and can close them all again.
 
@@ -15,13 +15,13 @@ Spaces, left to right:
 Start the work setup:
 
 ```bash
-osascript DevWorkLauncher.applescript
+osascript Deskset.applescript
 ```
 
 Close all the work apps:
 
 ```bash
-osascript DevWorkLauncher.applescript stop
+osascript Deskset.applescript stop
 ```
 
 `start` is also accepted and does the same as no argument.
@@ -35,15 +35,15 @@ osascript DevWorkLauncher.applescript stop
 
 The built-in Shortcuts app can bind a key combination to each command, with nothing to install. Create two shortcuts, one for start and one for stop:
 
-1. Open Shortcuts and create a new shortcut named "Dev Work Start".
+1. Open Shortcuts and create a new shortcut named "Deskset Start".
 2. Add the **Run Shell Script** action with this command:
 
    ```bash
-   osascript ~/Documents/1_DEV/1_PROJECTS/7_Automations/AppleScripts/DevWorkLauncher/DevWorkLauncher.applescript
+   osascript ~/Documents/1_DEV/1_PROJECTS/7_Automations/AppleScripts/Deskset/Deskset.applescript
    ```
 
 3. Open the shortcut's details (the ⓘ button), click **Add Keyboard Shortcut**, and press your combination.
-4. Duplicate it as "Dev Work Stop", add ` stop` to the end of the command, and give it a second combination.
+4. Duplicate it as "Deskset Stop", add ` stop` to the end of the command, and give it a second combination.
 
 Things to expect:
 
@@ -64,7 +64,7 @@ For each app, it waits up to 90 seconds for a window, checks that the window rea
 
 ## Configuration
 
-Everything is set in the properties at the top of `DevWorkLauncher.applescript`.
+Everything is set in the properties at the top of `Deskset.applescript`.
 
 | Property | What it controls |
 | --- | --- |

@@ -1,9 +1,9 @@
--- DevWorkLauncher
+-- Deskset
 --
 -- Usage:
---   osascript DevWorkLauncher.applescript          start the work setup
---   osascript DevWorkLauncher.applescript start    same
---   osascript DevWorkLauncher.applescript stop     quit all the work apps
+--   osascript Deskset.applescript          start the work setup
+--   osascript Deskset.applescript start    same
+--   osascript Deskset.applescript stop     quit all the work apps
 --
 -- Start opens each work app in its own full-screen Space, in this left-to-right order:
 --   1. Ghostty   2. Zen   3. VS Code   4. Chrome   5. Docker Desktop
@@ -62,7 +62,7 @@ on run argv
 	else if mode is "stop" then
 		stopWork()
 	else
-		error "DevWorkLauncher: unknown argument \"" & mode & "\". Use start or stop." number 4
+		error "Deskset: unknown argument \"" & mode & "\". Use start or stop." number 4
 	end if
 end run
 
@@ -171,7 +171,7 @@ on startWork()
 	try
 		tell application "System Events" to count windows of process "Finder"
 	on error errMsg
-		error "DevWorkLauncher needs Accessibility permission (" & errMsg & ") Add the app named in that message, or the app you run this script from, in System Settings > Privacy & Security > Accessibility, then run it again." number 1
+		error "Deskset needs Accessibility permission (" & errMsg & ") Add the app named in that message, or the app you run this script from, in System Settings > Privacy & Security > Accessibility, then run it again." number 1
 	end try
 
 	resetRunningApps()
@@ -188,7 +188,7 @@ on startWork()
 		set AppleScript's text item delimiters to ", "
 		set failedNames to failures as text
 		set AppleScript's text item delimiters to ""
-		display notification "Could not full-screen: " & failedNames with title "DevWorkLauncher"
+		display notification "Could not full-screen: " & failedNames with title "Deskset"
 		log "Could not full-screen: " & failedNames
 	end if
 end startWork
@@ -247,7 +247,7 @@ on zenProfilePath(profileName)
 	set sqlName to do shell script "printf %s " & quoted form of profileName & " | sed \"s/'/''/g\""
 	set theQuery to "select path from Profiles where name = '" & sqlName & "' limit 1;"
 	set relPath to do shell script "for db in " & quoted form of zenDir & "'Profile Groups'/*.sqlite; do sqlite3 -readonly \"$db\" " & quoted form of theQuery & " 2>/dev/null; done | head -n 1"
-	if relPath is "" then error "DevWorkLauncher: no Zen profile named \"" & profileName & "\"." number 2
+	if relPath is "" then error "Deskset: no Zen profile named \"" & profileName & "\"." number 2
 	return zenDir & relPath
 end zenProfilePath
 
@@ -269,7 +269,7 @@ on chromeProfileDirectory(profileName)
 	return '';
 }"
 	set theDir to do shell script "osascript -l JavaScript -e " & quoted form of js & " " & quoted form of localState & " " & quoted form of profileName
-	if theDir is "" then error "DevWorkLauncher: no Chrome profile named \"" & profileName & "\"." number 3
+	if theDir is "" then error "Deskset: no Chrome profile named \"" & profileName & "\"." number 3
 	return theDir
 end chromeProfileDirectory
 
